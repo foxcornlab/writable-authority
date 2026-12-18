@@ -1,0 +1,200 @@
+{
+  "schema": "wa.snapshot/1",
+  "captured_at": "2026-12-18T18:04:11Z",
+  "boot_id": "2026-12-18T09:12:44Z",
+  "build": "26100.2314",
+  "generator": "tools/make_examples.py (synthetic)",
+  "processes": [
+    {
+      "pid": 4412,
+      "name": "explorer.exe",
+      "image": {
+        "peb_path": "C:\\Windows\\explorer.exe",
+        "kernel_path": "C:\\Windows\\explorer.exe",
+        "disk_exists": true,
+        "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "expected_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "signer": "Microsoft Windows",
+        "signer_valid": true,
+        "integrity": "medium"
+      },
+      "modules": [
+        {
+          "name": "ntdll.dll",
+          "base": "0x7ff8ef9c0000",
+          "size": 2228224,
+          "path": "C:\\Windows\\System32\\ntdll.dll",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "signer": "Microsoft Windows",
+          "signer_valid": true,
+          "wx_sections": 0
+        },
+        {
+          "name": "kernel32.dll",
+          "base": "0x7ff8f0a10000",
+          "size": 720896,
+          "path": "C:\\Windows\\System32\\kernel32.dll",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "expected_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "signer": "Microsoft Windows",
+          "signer_valid": true,
+          "wx_sections": 0
+        },
+        {
+          "name": "KERNELBASE.dll",
+          "base": "0x7ff8efe00000",
+          "size": 2883584,
+          "path": "C:\\Windows\\System32\\KERNELBASE.dll",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "expected_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "signer": "Microsoft Windows",
+          "signer_valid": true,
+          "wx_sections": 0
+        },
+        {
+          "name": "USER32.dll",
+          "base": "0x7ff8f0b20000",
+          "size": 655360,
+          "path": "C:\\Windows\\System32\\USER32.dll",
+          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "expected_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "signer": "Microsoft Windows",
+          "signer_valid": true,
+          "wx_sections": 0
+        },
+        {
+          "name": "explorer.exe",
+          "base": "0x7ff6a1c00000",
+          "size": 5242880,
+          "path": "C:\\Windows\\explorer.exe",
+          "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "expected_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "signer": "Microsoft Windows",
+          "signer_valid": true,
+          "wx_sections": 0
+        }
+      ],
+      "loader_notifications": [
+        {
+          "callback": "0x7ff8efa0a120",
+          "context": "0x0"
+        },
+        {
+          "callback": "0x7ff8f0b3c340",
+          "context": "0x0"
+        }
+      ],
+      "fls_callbacks": [
+        {
+          "index": 3,
+          "callback": "0x7ff8f0a3b140",
+          "thread_data": true
+        }
+      ],
+      "wnf_subscriptions": [
+        {
+          "state_name": "0x418f1e3ea3bc0835",
+          "callback": "0x7ff8efa5fce0",
+          "magic_ok": true
+        },
+        {
+          "state_name": "0x41950223a3bc1035",
+          "callback": "0x7ff8efa5fce0",
+          "magic_ok": true
+        },
+        {
+          "state_name": "0x418f1e3ea3bc0835",
+          "callback": "0x1a2b3c0000",
+          "magic_ok": false
+        }
+      ],
+      "handlers": [],
+      "baseline_counts": {
+        "loader_notifications": 2,
+        "fls_callbacks": 1,
+        "wnf_subscriptions": 2
+      },
+      "jit_ranges": []
+    },
+    {
+      "pid": 2048,
+      "name": "SystemSettings.exe",
+      "image": {
+        "peb_path": "C:\\Windows\\System32\\SystemSettings.exe",
+        "kernel_path": "C:\\Windows\\System32\\SystemSettings.exe",
+        "disk_exists": true,
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "expected_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "signer": "Microsoft Windows",
+        "signer_valid": true,
+        "integrity": "medium"
+      },
+      "modules": [
+        {
+          "name": "ntdll.dll",
+          "base": "0x7ff8ef9c0000",
+          "size": 2228224,
+          "path": "C:\\Windows\\System32\\ntdll.dll",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expected_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "signer": "Microsoft Windows",
+          "signer_valid": true,
+          "wx_sections": 0
+        },
+        {
+          "name": "KERNELBASE.dll",
+          "base": "0x7ff8efe00000",
+          "size": 2883584,
+          "path": "C:\\Windows\\System32\\KERNELBASE.dll",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "expected_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "signer": "Microsoft Windows",
+          "signer_valid": true,
+          "wx_sections": 0
+        },
+        {
+          "name": "SystemSettings.exe",
+          "base": "0x7ff6a3000000",
+          "size": 9437184,
+          "path": "C:\\Windows\\System32\\SystemSettings.exe",
+          "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "expected_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "signer": "Microsoft Windows",
+          "signer_valid": true,
+          "wx_sections": 0
+        }
+      ],
+      "loader_notifications": [
+        {
+          "callback": "0x7ff8efa0a120",
+          "context": "0x0"
+        }
+      ],
+      "fls_callbacks": [],
+      "wnf_subscriptions": [
+        {
+          "state_name": "0x418f1e3ea3bc0835",
+          "callback": "0x7ff8efa5fce0",
+          "magic_ok": true
+        }
+      ],
+      "handlers": [
+        {
+          "dll": "MusUpdateHandlers.dll",
+          "path": "C:\\Windows\\System32\\MusUpdateHandlers.dll",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "expected_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "signer_valid": true,
+          "proxy_sibling": null
+        }
+      ],
+      "baseline_counts": {
+        "loader_notifications": 1,
+        "fls_callbacks": 0,
+        "wnf_subscriptions": 1
+      },
+      "jit_ranges": []
+    }
+  ]
+}

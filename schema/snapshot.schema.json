@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/foxcornlab/writable-authority/schema/snapshot.schema.json",
+  "title": "wa.snapshot/1",
+  "description": "Observed trust-structure snapshot emitted by collector/wa_collect.ps1 and consumed by wa.engine.analyze. Everything is observed state; the analyzer makes the judgements. Addresses are 64-bit values encoded as 0x-prefixed hex strings or integers.",
+  "type": "object",
+  "required": ["schema", "boot_id", "processes"],
+  "properties": {
+    "schema": { "const": "wa.snapshot/1" },
+    "captured_at": { "type": "string" },
+    "boot_id": { "type": "string", "minLength": 1, "description": "Opaque per-boot identifier. Offsets derived from ntdll are only valid within one boot." },
+    "build": { "type": "string", "description": "Windows build, e.g. 26100.2314. Baselines are keyed per build." },
+    "generator": { "type": "string" },
+    "baseline_counts": {
+      "type": "object",
+      "description": "Optional top-level baseline: pid -> {structure: count}.",
+      "additionalProperties": { "type": "object", "additionalProperties": { "type": "integer" } }
+    },
+    "processes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["pid", "name", "image"],
+        "properties": {
+          "pid": { "type": "integer", "minimum": 0 },
+          "name": { "type": "string" },
+          "image": {
+            "type": "object",
+            "required": ["peb_path", "kernel_path", "disk_exists", "signer_valid"],
+            "properties": {
+              "peb_path": { "type": "string", "description": "PEB.ProcessParameters.ImagePathName." },
+              "kernel_path": { "type": "string", "description": "QueryFullProcessImageName / NtQueryInformationProcess." },
+              "disk_exists": { "type": "boolean" },
+              "sha256": { "type": ["string", "null"] },
+              "expected_sha256": { "type": ["string", "null"] },
+              "signer": { "type": ["string", "null"] },
+              "signer_valid": { "type": "boolean" },
+              "integrity": { "type": ["string", "null"] }
+            }
+          },
+          "modules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "base", "size"],
+              "properties": {
+                "name": { "type": "string" },
+                "base": { "type": ["string", "integer"] },
+                "size": { "type": "integer", "minimum": 1 },
+                "path": { "type": ["string", "null"] },
+                "sha256": { "type": ["string", "null"] },
+                "expected_sha256": { "type": ["string", "null"] },
+                "signer": { "type": ["string", "null"] },
+                "signer_valid": { "type": "boolean" },
+                "wx_sections": { "type": "integer", "minimum": 0 }
+              }
+            }
+          },
+          "loader_notifications": {
+            "type": "array",
+            "description": "LdrpDllNotificationList entries.",
+            "items": {
+              "type": "object",
+              "required": ["callback"],
+              "properties": { "callback": { "type": ["string", "integer"] }, "context": { "type": ["string", "null"] } }
+            }
+          },
+          "fls_callbacks": {
+            "type": "array",
+            "description": "FLS_CB_ENTRY slots from the FLS chunk array.",
+            "items": {
+              "type": "object",
+              "required": ["callback"],
+              "properties": {
+                "callback": { "type": ["string", "integer"] },
+                "index": { "type": "integer" },
+                "thread_data": { "type": "boolean" }
+              }
+            }
+          },
+          "wnf_subscriptions": {
+            "type": "array",
+            "description": "WNF_USER_SUBSCRIPTION entries walked from WNF_SUBSCRIPTION_TABLE.",
+            "items": {
+              "type": "object",
+              "required": ["callback"],
+              "properties": {
+                "callback": { "type": ["string", "integer"] },
+                "state_name": { "type": ["string", "null"] },
+                "magic_ok": { "type": "boolean" }
+              }
+            }
+          },
+          "handlers": {
+            "type": "array",
+            "description": "Settings handler DLLs (System32\\*Handlers*.dll).",
+            "items": {
+              "type": "object",
+              "required": ["dll"],
+              "properties": {
+                "dll": { "type": "string" },
+                "path": { "type": ["string", "null"] },
+                "sha256": { "type": ["string", "null"] },
+                "expected_sha256": { "type": ["string", "null"] },
+                "signer_valid": { "type": "boolean" },
+                "proxy_sibling": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "baseline_counts": {
+            "type": "object",
+            "additionalProperties": { "type": "integer" }
+          },
+          "jit_ranges": {
+            "type": "array",
+            "items": { "type": "array", "minItems": 2, "maxItems": 2 }
+          },
+          "reflection_of": {
+            "type": "object",
+            "properties": {
+              "parent_pid": { "type": ["integer", "null"] },
+              "same_image_set": { "type": "boolean" },
+              "thread_start": { "type": ["string", "integer", "null"] },
+              "image_entry": { "type": ["string", "integer", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

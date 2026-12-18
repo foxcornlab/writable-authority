@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test dependency
+        run: python -m pip install --upgrade pip pytest
+      - name: Run test suite
+        run: python -m pytest
+      - name: Clean example must pass the high gate
+        run: python -m wa.cli analyze examples/clean.json --fail-on high
+      - name: Substituted handler must fail the high gate
+        run: |
+          if python -m wa.cli analyze examples/substituted-dll.json --fail-on high --format json > /tmp/wa.json; then
+            echo "expected non-zero exit for substituted handler"; exit 1
+          fi
+      - name: DGA recovery demo
+        run: python tools/dga_recover.py demo --seed 23063 --max-seed 65536
+      - name: Validate JSON schema syntax
+        run: python -c "import json; json.load(open('schema/snapshot.schema.json')); print('schema ok')"
+      - name: Regenerate examples and confirm no diff
+        run: |
+          python tools/make_examples.py
+          git diff --exit-code -- examples/

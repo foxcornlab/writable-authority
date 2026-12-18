@@ -1,0 +1,27 @@
+title: Settings Handler DLL Loaded From System32 Without Valid Signature
+id: 4c1f7a2e-8b6d-4d0e-9f3a-1a2b3c4d5e03
+status: experimental
+description: >
+  writable-authority I2. Image load of *Handlers*.dll from System32 with Signed=false.
+  Legitimate Settings handlers are Microsoft-signed; an unsigned handler under System32
+  indicates substituted code.
+references:
+  - https://github.com/foxcornlab/writable-authority
+author: Vineeth Kumar (Foxcorn Lab)
+date: 2026-12-18
+logsource:
+  category: image_load
+  product: windows
+detection:
+  selection:
+    ImageLoaded|contains: '\Windows\System32\'
+    ImageLoaded|contains: 'Handlers'
+  filter_signed:
+    Signed: 'true'
+  condition: selection and not filter_signed
+falsepositives:
+  - Test/unsigned builds on developer machines; expect none on a standard Windows 11 install.
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1574

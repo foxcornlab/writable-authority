@@ -1,0 +1,29 @@
+title: Remote Thread Created With RtlFlsFree Start Address
+id: 4c1f7a2e-8b6d-4d0e-9f3a-1a2b3c4d5e02
+status: experimental
+description: >
+  writable-authority I3. FLS callback injection triggers by creating a remote thread whose
+  start address is ntdll!RtlFlsFree, so the start address looks like legitimate system code.
+  Sysmon Event ID 8 records StartModule/StartFunction; StartFunction may be an RVA depending
+  on Sysmon version - correlate with a following cross-process write into ntdll data pages.
+references:
+  - https://github.com/foxcornlab/writable-authority
+  - https://blog.0x12darkdev.net/posts/fls-callback-injection
+author: Vineeth Kumar (Foxcorn Lab)
+date: 2026-12-18
+logsource:
+  category: create_remote_thread
+  product: windows
+detection:
+  selection:
+    EventID: 8
+    StartModule|endswith: '\ntdll.dll'
+  selection_fn:
+    StartFunction|contains: 'RtlFlsFree'
+  condition: selection and selection_fn
+falsepositives:
+  - Debuggers and instrumentation that create threads at ntdll exports (very rare in production).
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1055

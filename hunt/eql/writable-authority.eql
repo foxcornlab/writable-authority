@@ -1,0 +1,21 @@
+// writable-authority EQL (Elastic Defend / Elasticsearch).
+// Field mapping assumes Elastic's Windows process model (process.executable,
+// process.name, process.code_signature.trusted). Adjust if you ingest Sysmon
+// through Winlogbeat instead of Elastic Defend.
+
+// 1. System binary basename running from a non-system directory (I1-adjacent).
+process where event.type == "start"
+  and process.name in ("svchost.exe", "lsass.exe", "services.exe", "winlogon.exe",
+                       "csrss.exe", "smss.exe", "wininit.exe", "spoolsv.exe", "taskhostw.exe")
+  and not process.executable : ("C:\\Windows\\System32\\*", "C:\\Windows\\SysWOW64\\*")
+  and not process.code_signature.trusted == true
+
+// 2. Remote thread start at ntdll exports (FLS callback injection trigger, I3).
+any where event.type == "start" and event.action == "create_remote_thread"
+  and winlog.event_data.StartModule : "*\\ntdll.dll"
+  and winlog.event_data.StartFunction : ("*RtlFlsFree*", "*RtlpFlsFree*")
+
+// 3. Sibling handler file created/renamed in System32 (I2, SHS).
+file where event.type in ("creation", "change")
+  and file.path : "C:\\Windows\\System32\\*"
+  and file.name : ("*_real.dll", "*_orig.dll", "*_backup.dll", "*.dll.bak")

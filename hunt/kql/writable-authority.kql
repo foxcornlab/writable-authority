@@ -1,0 +1,54 @@
+// writable-authority hunting queries — Microsoft Defender XDR / Sentinel
+// (DeviceEvents, DeviceFileEvents, DeviceImageLoadEvents, DeviceProcessEvents).
+// Field names follow the Defender for Endpoint advanced hunting schema as of
+// Dec 2026; verify against your tenant's schema before deploying as analytics
+// rules. All queries are read-only hunts, not detections with auto-response.
+
+// 1. Handler proxy sibling created in System32 (I2, SHS). Highest yield.
+DeviceFileEvents
+| where TimeGenerated > ago(7d)
+| where ActionType in ("FileCreated", "FileRenamed", "FileModified")
+| where FolderPath =~ @"C:\Windows\System32"
+| where FileName endswith "_real.dll" or FileName endswith "_orig.dll"
+    or FileName endswith "_backup.dll" or FileName endswith ".dll.bak"
+| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessAccountName
+
+// 2. Unsigned *Handlers*.dll under System32 (I2). Certificate inventory is the
+// cleanest source: legitimate Settings handlers are Microsoft-signed.
+DeviceFileCertificateInfo
+| where TimeGenerated > ago(7d)
+| where FolderPath startswith @"C:\Windows\System32\"
+| where FileName contains "Handlers"
+| where IsSigned == false or IsValidSignature == false
+| project TimeGenerated, DeviceName, FileName, FolderPath, Signer, SignerHash, IsTrusted
+
+// 3. ProcessAccess into a process whose image is a system binary, with memory-write rights.
+// Cross-process writes into ntdll data pages are the common step for I3 techniques.
+let writeRights = dynamic(["0x1FFFFF", "0x1F3FFF", "0x143A", "0x147A", "0x1F0FFF", "0x1F1FFF", "0x1F2FFF"]);
+DeviceEvents
+| where TimeGenerated > ago(7d)
+| where ActionType == "ProcessAccess"
+| extend TargetProcessId = tolong(Extract(@"TargetProcessId=(\d+)", 1, AdditionalFields))
+| extend GrantedAccess = tostring(Extract(@"GrantedAccess=(0x[0-9A-Fa-f]+)", 1, AdditionalFields))
+| where GrantedAccess in (writeRights)
+| join kind=inner (
+    DeviceProcessEvents
+    | where TimeGenerated > ago(7d)
+    | where FolderPath startswith @"C:\Windows\System32\"
+    | project TargetProcessId = ProcessId, TargetFileName = FileName, TargetFolder = FolderPath, TargetAccount = AccountName, CreatedTime = TimeGenerated, DeviceName, DeviceId
+) on $left.TargetProcessId == $right.TargetProcessId, $left.DeviceId == $right.DeviceId
+| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, GrantedAccess, TargetFileName, TargetFolder, TargetAccount
+
+// 4. System-binary basename running outside System32 (I1-adjacent masquerade signal).
+DeviceProcessEvents
+| where TimeGenerated > ago(7d)
+| where FileName in~ ("svchost.exe", "lsass.exe", "services.exe", "winlogon.exe",
+                       "csrss.exe", "smss.exe", "wininit.exe", "spoolsv.exe", "taskhostw.exe")
+| where not (FolderPath startswith @"C:\Windows\System32\" or FolderPath startswith @"C:\Windows\SysWOW64\")
+| project TimeGenerated, DeviceName, FileName, FolderPath, ProcessCommandLine, AccountName,
+          InitiatingProcessFileName, InitiatingProcessFolderPath
+
+// 5. GetProcAddress/dynamic-resolution of LdrCallEnclave is not visible in EDR process
+// telemetry; hunt it via image-load enrichment or memory scan of DeviceEvents with
+// ActionType == "DeviceBehavior". Use the YARA rule hunt/yara/wa_ldr_call_enclave_resolver.yar
+// through the live-response / memory-scan workflow instead.

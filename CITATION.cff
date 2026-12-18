@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this model or detection content, cite it as below."
+type: software
+title: "writable-authority: structure-integrity analysis for Windows trust decisions"
+abstract: "One primitive (writable authority) behind twelve published Windows techniques, three invariants (I1 identity, I2 provenance, I3 dispatch), and a pure-Python analyzer with tests."
+authors:
+  - family-names: "Kumar"
+    given-names: "Vineeth"
+    affiliation: "Foxcorn Lab / XEEA"
+version: 0.1.0
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/foxcornlab/writable-authority"
+keywords:
+  - windows
+  - detection
+  - dfir
+  - process-injection
+  - writable-authority

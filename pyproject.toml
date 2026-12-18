@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "writable-authority"
+version = "0.1.0"
+description = "Structure-integrity analysis for Windows trust decisions: one primitive behind twelve techniques, and the invariants that catch them."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vineeth Kumar", email = "contact@xeea.net" }]
+keywords = ["windows", "detection", "dfir", "process-injection", "uac", "com", "wnf", "fls"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+]
+
+[project.scripts]
+wa = "wa.cli:main"
+
+[tool.setuptools]
+packages = ["wa", "wa.checks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
